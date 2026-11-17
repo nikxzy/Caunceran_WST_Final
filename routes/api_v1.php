@@ -30,4 +30,7 @@ Route::apiResource('products', ProductController::class)->only(['index', 'show',
 
     // Products of one user: GET /users/{user}/products
     Route::apiResource('users.products', UserProductsController::class)->only(['index']);
+
+    // PUT replaces the whole product (our own method name: replace)
+Route::put('products/{product}', [ProductController::class, 'replace']);
 });
