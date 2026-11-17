@@ -16,8 +16,10 @@ class UserResource extends JsonResource
             'type' => 'user',
             'id'   => $this->id,
             'attributes' => [
-                'name'  => $this->name,
-                'email' => $this->email,
+                'name' => $this->name,
+            'email' => $this->email,
+            // true for managers, false for everyone else
+            'isManager' => $this->is_manager,
 
                 $this->mergeWhen($request->routeIs(['authors.*', 'users.*']), [
                     'emailVerifiedAt' => $this->email_verified_at,

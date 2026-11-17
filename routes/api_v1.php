@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\V1\AuthorsController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\UserProductsController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\UserController;
 
 // Public routes: no token needed
 Route::prefix('auth')->group(function () {
@@ -20,13 +21,14 @@ Route::middleware('auth:api')->group(function () {
         Route::post('refresh', [AuthController::class, 'refresh']);
     });
 
-    // GET /products (list) and GET /products/{product} (one product)
-   // GET /products (list), GET /products/{product} (one product), POST /products (create)
-// GET /products (list), GET /products/{product} (one product), POST /products (create), DELETE /products/{product}
-Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy']);
+  
+    Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy']);
 
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
+    Route::apiResource('users', UserController::class)->except(['update']);
+Route::put('users/{user}', [UserController::class, 'replace']);
+Route::patch('users/{user}', [UserController::class, 'update']);
 
     Route::apiResource('users.products', UserProductsController::class)
     ->only(['index', 'store', 'destroy'])
