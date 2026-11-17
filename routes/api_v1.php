@@ -28,12 +28,15 @@ Route::apiResource('products', ProductController::class)->only(['index', 'show',
     // Authors are read only: list and show
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 
-    // Products of one user: GET /users/{user}/products
-    Route::apiResource('users.products', UserProductsController::class)->only(['index']);
+    Route::apiResource('users.products', UserProductsController::class)
+    ->only(['index', 'store', 'destroy'])
+    ->scoped(); // the product must belong to the user in the URL (otherwise 404)
 
     // PUT replaces the whole product (our own method name: replace)
-Route::put('products/{product}', [ProductController::class, 'replace']);
+Route::put('users/{user}/products/{product}', [UserProductsController::class, 'replace'])
+    ->scopeBindings();
 
 // PATCH updates only the fields that were sent
-Route::patch('products/{product}', [ProductController::class, 'update']);
+Route::patch('users/{user}/products/{product}', [UserProductsController::class, 'update'])
+    ->scopeBindings();
 });
