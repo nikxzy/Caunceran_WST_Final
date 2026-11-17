@@ -1071,7 +1071,7 @@ endpoints:
         name: data.attributes.isManager
         description: ''
         required: true
-        example: false
+        example: true
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -1093,7 +1093,7 @@ endpoints:
         attributes:
           name: architecto
           email: zbailey@example.net
-          isManager: false
+          isManager: true
           password: '-0pBNvYgxw'
     fileParameters: []
     responses: []

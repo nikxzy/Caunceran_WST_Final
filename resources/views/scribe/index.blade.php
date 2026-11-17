@@ -2688,7 +2688,7 @@ Creates a user (needs the user:create ability).</h2>
         \"attributes\": {
             \"name\": \"architecto\",
             \"email\": \"zbailey@example.net\",
-            \"isManager\": false,
+            \"isManager\": true,
             \"password\": \"-0pBNvYgxw\"
         }
     }
@@ -2712,7 +2712,7 @@ let body = {
         "attributes": {
             "name": "architecto",
             "email": "zbailey@example.net",
-            "isManager": false,
+            "isManager": true,
             "password": "-0pBNvYgxw"
         }
     }
@@ -2876,7 +2876,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>false</code></p>
+<p>Example: <code>true</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
                         <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
