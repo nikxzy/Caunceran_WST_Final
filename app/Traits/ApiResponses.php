@@ -20,15 +20,34 @@ trait ApiResponses
         ], $statusCode);
     }
 
-    protected function error(string $message, int $statusCode): JsonResponse
+   protected function error(string|array $errors = [], ?int $statusCode = null): JsonResponse
     {
-        return response()->json([
-            'message' => $message,
-            'status'  => $statusCode,
-        ], $statusCode);
+        // A single message
+        if (is_string($errors)) {
+            return response()->json([
+                'message' => $errors,
+                'status' => $statusCode,
+            ], $statusCode ?? 400);
+        }
+
+        // A list of errors: use the status of the first one unless told otherwise
+        $status = $statusCode ?? ($errors[0]['status'] ?? 500);
+
+        // Guard against invalid HTTP status codes
+        if ($status < 100 || $status > 599) {
+            $status = 500;
+        }
+
+        return response()->json(['errors' => $errors], $status);
     }
-    protected function notAuthorized(string $message): JsonResponse
+   protected function notAuthorized(string $message): JsonResponse
     {
-        return $this->error($message, 403);
+        return $this->error([
+            [
+                'status' => 403,
+                'message' => $message,
+                'source' => '',
+            ],
+        ]);
     }
 }
