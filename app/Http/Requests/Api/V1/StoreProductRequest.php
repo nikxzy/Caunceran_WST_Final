@@ -21,7 +21,7 @@ class StoreProductRequest extends BaseProductRequest
     /**
      * Validation rules for creating a product.
      */
-  public function rules(): array
+ public function rules(): array
     {
         $userIdAttr = $this->is('api/v1/authors/*')
             ? 'data.relationships.user.data.id'
@@ -36,12 +36,12 @@ class StoreProductRequest extends BaseProductRequest
             'data.attributes.product' => 'required|string',
             'data.attributes.description' => 'required|string',
             'data.attributes.status' => 'required|string|in:A,C,H,X',
-            // Default: the author must be the logged-in user
-            $userIdAttr => $userRule . '|size:' . $user->id,
+            // Null-safe: direct $userRule muna kapag null si $user
+            $userIdAttr => $user ? $userRule . '|size:' . $user->id : $userRule,
         ];
 
-        // Only the broad ability lifts the restriction (managers)
-        if ($user->tokenCan(Abilities::CreateProduct)) {
+        // Null-safe operator (?->) para sa tokenCan
+        if ($user?->tokenCan(Abilities::CreateProduct)) {
             $rules[$userIdAttr] = $userRule;
         }
 
