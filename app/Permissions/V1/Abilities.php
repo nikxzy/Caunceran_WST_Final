@@ -10,14 +10,14 @@ use App\Models\User;
  */
 final class Abilities
 {
-    // Product abilities
-    public const CreateProduct = 'product:create';
-    public const CreateOwnProduct = 'product:own:create';
-    public const UpdateProduct = 'product:update';
-    public const UpdateOwnProduct = 'product:own:update';
-    public const ReplaceProduct = 'product:replace';
-    public const DeleteProduct = 'product:delete';
-    public const DeleteOwnProduct = 'product:own:delete';
+    // Review abilities
+    public const CreateReview = 'review:create';
+    public const CreateOwnReview = 'review:own:create';
+    public const UpdateReview = 'review:update';
+    public const UpdateOwnReview = 'review:own:update';
+    public const ReplaceReview = 'review:replace';
+    public const DeleteReview = 'review:delete';
+    public const DeleteOwnReview = 'review:own:delete';
 
     // User management abilities (managers only)
     public const CreateUser = 'user:create';
@@ -33,10 +33,10 @@ final class Abilities
     {
         if ($user->is_manager) {
             return [
-                self::CreateProduct,
-                self::UpdateProduct,
-                self::ReplaceProduct,
-                self::DeleteProduct,
+                self::CreateReview,
+                self::UpdateReview,
+                self::ReplaceReview,
+                self::DeleteReview,
                 self::CreateUser,
                 self::UpdateUser,
                 self::ReplaceUser,
@@ -44,11 +44,11 @@ final class Abilities
             ];
         }
 
-        // Regular users may only act on their own products
+        // Regular users may only act on their own reviews
         return [
-            self::CreateOwnProduct,
-            self::UpdateOwnProduct,
-            self::DeleteOwnProduct,
+            self::CreateOwnReview,
+            self::UpdateOwnReview,
+            self::DeleteOwnReview,
         ];
     }
 }

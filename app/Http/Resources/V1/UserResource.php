@@ -28,8 +28,8 @@ class UserResource extends JsonResource
                 ]),
             ],
 
-            // The products array, present only when requested with ?include=products
-            'includes' => ProductResource::collection($this->whenLoaded('products')),
+            // The reviews array, present only when requested with ?include=reviews
+            'includes' => ReviewResource::collection($this->whenLoaded('reviews')),
 
             'links' => [
                 'self' => route('authors.show', ['author' => $this->id]),

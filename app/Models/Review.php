@@ -8,19 +8,19 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Product extends Model
+class Review extends Model
 {
     use HasFactory;
 
     protected $fillable = [
-        'product',
-        'description',
-        'status',
+        'title',
+        'body',
+        'rating',
         'user_id',
     ];
 
     /**
-     * The user who wrote the product. Each product belongs to one user,
+     * The user who wrote the review. Each review belongs to one user,
      * found through the user_id column.
      */
     public function author(): BelongsTo

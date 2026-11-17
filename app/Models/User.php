@@ -38,11 +38,11 @@ class User extends Authenticatable implements JWTSubject
 }
 
     /**
-     * The products written by this user (one user has many products).
+     * The reviews written by this user (one user has many reviews).
      */
-    public function products(): HasMany
+    public function reviews(): HasMany
     {
-        return $this->hasMany(Product::class);
+        return $this->hasMany(Review::class);
     }
 
     public function getJWTIdentifier()

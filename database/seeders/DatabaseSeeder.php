@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Product;
+use App\Models\Review;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -16,8 +16,8 @@ class DatabaseSeeder extends Seeder
         // Create 10 fake users
         $users = User::factory(10)->create();
 
-        // Create 100 fake products and spread them across those 10 users
-        Product::factory(100)
+        // Create 100 fake reviews and spread them across those 10 users
+        Review::factory(100)
             ->recycle($users)
             ->create();
 

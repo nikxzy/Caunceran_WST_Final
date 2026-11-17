@@ -251,7 +251,7 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: api/v1/products
+    uri: api/v1/reviews
     metadata:
       custom: []
       groupName: Endpoints
@@ -259,8 +259,8 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: |-
-        GET /api/v1/products
-        Returns a paginated list (15 per page). Each product is transformed by ProductResource.
+        GET /api/v1/reviews
+        Returns a paginated list (15 per page). Each review is transformed by ReviewResource.
       description: ''
       authenticated: true
       deprecated: false
@@ -297,14 +297,14 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: api/v1/products
+    uri: api/v1/reviews
     metadata:
       custom: []
       groupName: Endpoints
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'POST /api/v1/reviews'
       description: ''
       authenticated: true
       deprecated: false
@@ -339,9 +339,9 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.product:
+      data.attributes.title:
         custom: []
-        name: data.attributes.product
+        name: data.attributes.title
         description: ''
         required: true
         example: architecto
@@ -350,35 +350,64 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.description:
+      data.attributes.body:
         custom: []
-        name: data.attributes.description
+        name: data.attributes.body
         description: ''
         required: true
-        example: 'Eius et animi quos velit et.'
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.status:
+      data.attributes.rating:
         custom: []
-        name: data.attributes.status
-        description: ''
+        name: data.attributes.rating
+        description: 'Must be between 1 and 5.'
         required: true
-        example: A
-        type: string
-        enumValues:
-          - A
-          - C
-          - H
-          - X
+        example: 2
+        type: integer
+        enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      user:
+      data.relationships.user.data:
         custom: []
-        name: user
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
         description: 'Must match an existing stored value.'
         required: true
         example: 16
@@ -390,10 +419,13 @@ endpoints:
     cleanBodyParameters:
       data:
         attributes:
-          product: architecto
-          description: 'Eius et animi quos velit et.'
-          status: A
-      user: 16
+          title: architecto
+          body: architecto
+          rating: 2
+        relationships:
+          user:
+            data:
+              id: 16
     fileParameters: []
     responses: []
     responseFields: []
@@ -408,14 +440,14 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: 'api/v1/products/{id}'
+    uri: 'api/v1/reviews/{id}'
     metadata:
       custom: []
       groupName: Endpoints
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: 'GET /api/v1/products/{product}'
+      title: 'GET /api/v1/reviews/{review}'
       description: ''
       authenticated: true
       deprecated: false
@@ -427,7 +459,7 @@ endpoints:
       id:
         custom: []
         name: id
-        description: 'The ID of the product.'
+        description: 'The ID of the review.'
         required: true
         example: 1
         type: integer
@@ -464,14 +496,14 @@ endpoints:
     custom: []
     httpMethods:
       - DELETE
-    uri: 'api/v1/products/{id}'
+    uri: 'api/v1/reviews/{id}'
     metadata:
       custom: []
       groupName: Endpoints
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: ''
+      title: 'DELETE /api/v1/reviews/{review}'
       description: ''
       authenticated: true
       deprecated: false
@@ -483,7 +515,7 @@ endpoints:
       id:
         custom: []
         name: id
-        description: 'The ID of the product.'
+        description: 'The ID of the review.'
         required: true
         example: 1
         type: integer
@@ -510,6 +542,315 @@ endpoints:
   -
     custom: []
     httpMethods:
+      - PUT
+    uri: 'api/v1/reviews/{review_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'PUT /api/v1/reviews/{review}'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      review_id:
+        custom: []
+        name: review_id
+        description: 'The ID of the review.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      review_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: true
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.title:
+        custom: []
+        name: data.attributes.title
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.body:
+        custom: []
+        name: data.attributes.body
+        description: ''
+        required: true
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.rating:
+        custom: []
+        name: data.attributes.rating
+        description: 'Must be between 1 and 5.'
+        required: true
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: 'Must match an existing stored value.'
+        required: true
+        example: 16
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          title: architecto
+          body: architecto
+          rating: 2
+        relationships:
+          user:
+            data:
+              id: 16
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
+      - PATCH
+    uri: 'api/v1/reviews/{review_id}'
+    metadata:
+      custom: []
+      groupName: Endpoints
+      groupDescription: ''
+      subgroup: ''
+      subgroupDescription: ''
+      title: 'PATCH /api/v1/reviews/{review}'
+      description: ''
+      authenticated: true
+      deprecated: false
+    headers:
+      Authorization: 'Bearer {YOUR_AUTH_KEY}'
+      Content-Type: application/json
+      Accept: application/json
+    urlParameters:
+      review_id:
+        custom: []
+        name: review_id
+        description: 'The ID of the review.'
+        required: true
+        example: 1
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanUrlParameters:
+      review_id: 1
+    queryParameters: []
+    cleanQueryParameters: []
+    bodyParameters:
+      data:
+        custom: []
+        name: data
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes:
+        custom: []
+        name: data.attributes
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.title:
+        custom: []
+        name: data.attributes.title
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.body:
+        custom: []
+        name: data.attributes.body
+        description: ''
+        required: false
+        example: architecto
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.rating:
+        custom: []
+        name: data.attributes.rating
+        description: 'Must be between 1 and 5.'
+        required: false
+        example: 2
+        type: integer
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data:
+        custom: []
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
+        description: ''
+        required: false
+        example: null
+        type: string
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+    cleanBodyParameters:
+      data:
+        attributes:
+          title: architecto
+          body: architecto
+          rating: 2
+        relationships:
+          user:
+            data: []
+    fileParameters: []
+    responses: []
+    responseFields: []
+    auth:
+      - headers
+      - Authorization
+      - 'Bearer 6g43cv8PD1aE5beadkZfhV6'
+    controller: null
+    method: null
+    route: null
+  -
+    custom: []
+    httpMethods:
       - GET
     uri: api/v1/authors
     metadata:
@@ -520,7 +861,7 @@ endpoints:
       subgroupDescription: ''
       title: |-
         GET /api/v1/authors
-        Lists only users who own at least one product, 15 per page.
+        Lists only users who wrote at least one review, 15 per page.
       description: ''
       authenticated: true
       deprecated: false
@@ -730,7 +1071,7 @@ endpoints:
         name: data.attributes.isManager
         description: ''
         required: true
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -752,7 +1093,7 @@ endpoints:
         attributes:
           name: architecto
           email: zbailey@example.net
-          isManager: true
+          isManager: false
           password: '-0pBNvYgxw'
     fileParameters: []
     responses: []
@@ -777,7 +1118,7 @@ endpoints:
       subgroupDescription: ''
       title: |-
         GET /api/v1/users/{user}
-        Shows one user. ?include=products also loads the user's products.
+        Shows one user. ?include=reviews also loads the user's reviews.
       description: ''
       authenticated: true
       deprecated: false
@@ -1079,7 +1420,7 @@ endpoints:
         name: data.attributes.isManager
         description: ''
         required: false
-        example: true
+        example: false
         type: boolean
         enumValues: []
         exampleWasSpecified: false
@@ -1101,7 +1442,7 @@ endpoints:
         attributes:
           name: architecto
           email: zbailey@example.net
-          isManager: true
+          isManager: false
           password: '-0pBNvYgxw'
     fileParameters: []
     responses: []
@@ -1117,14 +1458,14 @@ endpoints:
     custom: []
     httpMethods:
       - GET
-    uri: 'api/v1/users/{user_id}/products'
+    uri: 'api/v1/users/{user_id}/reviews'
     metadata:
       custom: []
       groupName: Endpoints
       groupDescription: ''
       subgroup: ''
       subgroupDescription: ''
-      title: "Lists only this user's products. All ProductFilter parameters work here too."
+      title: "Lists only this user's reviews. All ReviewFilter parameters work here too."
       description: ''
       authenticated: true
       deprecated: false
@@ -1173,7 +1514,7 @@ endpoints:
     custom: []
     httpMethods:
       - POST
-    uri: 'api/v1/users/{user_id}/products'
+    uri: 'api/v1/users/{user_id}/reviews'
     metadata:
       custom: []
       groupName: Endpoints
@@ -1181,8 +1522,8 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: |-
-        POST /api/v1/users/{user}/products
-        Creates a product for the user named in the URL.
+        POST /api/v1/users/{user}/reviews
+        Creates a review for the user named in the URL.
       description: ''
       authenticated: true
       deprecated: false
@@ -1229,9 +1570,9 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.product:
+      data.attributes.title:
         custom: []
-        name: data.attributes.product
+        name: data.attributes.title
         description: ''
         required: true
         example: architecto
@@ -1240,35 +1581,64 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.description:
+      data.attributes.body:
         custom: []
-        name: data.attributes.description
+        name: data.attributes.body
         description: ''
         required: true
-        example: 'Eius et animi quos velit et.'
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.status:
+      data.attributes.rating:
         custom: []
-        name: data.attributes.status
-        description: ''
+        name: data.attributes.rating
+        description: 'Must be between 1 and 5.'
         required: true
-        example: C
-        type: string
-        enumValues:
-          - A
-          - C
-          - H
-          - X
+        example: 2
+        type: integer
+        enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      user:
+      data.relationships.user.data:
         custom: []
-        name: user
+        name: data.relationships.user.data
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user:
+        custom: []
+        name: data.relationships.user
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships:
+        custom: []
+        name: data.relationships
+        description: ''
+        required: false
+        example: []
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.relationships.user.data.id:
+        custom: []
+        name: data.relationships.user.data.id
         description: 'Must match an existing stored value.'
         required: true
         example: 16
@@ -1280,10 +1650,13 @@ endpoints:
     cleanBodyParameters:
       data:
         attributes:
-          product: architecto
-          description: 'Eius et animi quos velit et.'
-          status: C
-      user: 16
+          title: architecto
+          body: architecto
+          rating: 2
+        relationships:
+          user:
+            data:
+              id: 16
     fileParameters: []
     responses: []
     responseFields: []
@@ -1298,7 +1671,7 @@ endpoints:
     custom: []
     httpMethods:
       - DELETE
-    uri: 'api/v1/users/{user_id}/products/{id}'
+    uri: 'api/v1/users/{user_id}/reviews/{id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -1306,8 +1679,8 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: |-
-        DELETE /api/v1/users/{user}/products/{product}
-        Deletes the product. The scoped binding returns 404 if it is not this user's product.
+        DELETE /api/v1/users/{user}/reviews/{review}
+        Deletes the review. The scoped binding returns 404 if it is not this user's review.
       description: ''
       authenticated: true
       deprecated: false
@@ -1330,7 +1703,7 @@ endpoints:
       id:
         custom: []
         name: id
-        description: 'The ID of the product.'
+        description: 'The ID of the review.'
         required: true
         example: 1
         type: integer
@@ -1359,7 +1732,7 @@ endpoints:
     custom: []
     httpMethods:
       - PUT
-    uri: 'api/v1/users/{user_id}/products/{product_id}'
+    uri: 'api/v1/users/{user_id}/reviews/{review_id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -1367,8 +1740,8 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: |-
-        PUT /api/v1/users/{user}/products/{product}
-        Replaces the whole product (managers only).
+        PUT /api/v1/users/{user}/reviews/{review}
+        Replaces the whole review (managers only).
       description: ''
       authenticated: true
       deprecated: false
@@ -1388,10 +1761,10 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      product_id:
+      review_id:
         custom: []
-        name: product_id
-        description: 'The ID of the product.'
+        name: review_id
+        description: 'The ID of the review.'
         required: true
         example: 1
         type: integer
@@ -1401,7 +1774,7 @@ endpoints:
         deprecated: false
     cleanUrlParameters:
       user_id: 1
-      product_id: 1
+      review_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
@@ -1427,9 +1800,9 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.product:
+      data.attributes.title:
         custom: []
-        name: data.attributes.product
+        name: data.attributes.title
         description: ''
         required: true
         example: architecto
@@ -1438,37 +1811,33 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.description:
+      data.attributes.body:
         custom: []
-        name: data.attributes.description
+        name: data.attributes.body
         description: ''
         required: true
-        example: 'Eius et animi quos velit et.'
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.status:
+      data.attributes.rating:
         custom: []
-        name: data.attributes.status
-        description: ''
+        name: data.attributes.rating
+        description: 'Must be between 1 and 5.'
         required: true
-        example: H
-        type: string
-        enumValues:
-          - A
-          - C
-          - H
-          - X
+        example: 2
+        type: integer
+        enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.relationships:
+      data.relationships.user.data:
         custom: []
-        name: data.relationships
+        name: data.relationships.user.data
         description: ''
-        required: true
+        required: false
         example: []
         type: object
         enumValues: []
@@ -1479,18 +1848,18 @@ endpoints:
         custom: []
         name: data.relationships.user
         description: ''
-        required: true
+        required: false
         example: []
         type: object
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.relationships.user.data:
+      data.relationships:
         custom: []
-        name: data.relationships.user.data
+        name: data.relationships
         description: ''
-        required: true
+        required: false
         example: []
         type: object
         enumValues: []
@@ -1511,9 +1880,9 @@ endpoints:
     cleanBodyParameters:
       data:
         attributes:
-          product: architecto
-          description: 'Eius et animi quos velit et.'
-          status: H
+          title: architecto
+          body: architecto
+          rating: 2
         relationships:
           user:
             data:
@@ -1532,7 +1901,7 @@ endpoints:
     custom: []
     httpMethods:
       - PATCH
-    uri: 'api/v1/users/{user_id}/products/{product_id}'
+    uri: 'api/v1/users/{user_id}/reviews/{review_id}'
     metadata:
       custom: []
       groupName: Endpoints
@@ -1540,7 +1909,7 @@ endpoints:
       subgroup: ''
       subgroupDescription: ''
       title: |-
-        PATCH /api/v1/users/{user}/products/{product}
+        PATCH /api/v1/users/{user}/reviews/{review}
         Updates only the fields that were sent.
       description: ''
       authenticated: true
@@ -1561,10 +1930,10 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      product_id:
+      review_id:
         custom: []
-        name: product_id
-        description: 'The ID of the product.'
+        name: review_id
+        description: 'The ID of the review.'
         required: true
         example: 1
         type: integer
@@ -1574,35 +1943,35 @@ endpoints:
         deprecated: false
     cleanUrlParameters:
       user_id: 1
-      product_id: 1
+      review_id: 1
     queryParameters: []
     cleanQueryParameters: []
     bodyParameters:
-      data.attributes:
-        custom: []
-        name: data.attributes
-        description: ''
-        required: false
-        example: []
-        type: object
-        enumValues: []
-        exampleWasSpecified: false
-        nullable: false
-        deprecated: false
       data:
         custom: []
         name: data
         description: ''
         required: false
-        example: []
+        example: null
         type: object
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.product:
+      data.attributes:
         custom: []
-        name: data.attributes.product
+        name: data.attributes
+        description: ''
+        required: false
+        example: null
+        type: object
+        enumValues: []
+        exampleWasSpecified: false
+        nullable: false
+        deprecated: false
+      data.attributes.title:
+        custom: []
+        name: data.attributes.title
         description: ''
         required: false
         example: architecto
@@ -1611,29 +1980,25 @@ endpoints:
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.description:
+      data.attributes.body:
         custom: []
-        name: data.attributes.description
+        name: data.attributes.body
         description: ''
         required: false
-        example: 'Eius et animi quos velit et.'
+        example: architecto
         type: string
         enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
-      data.attributes.status:
+      data.attributes.rating:
         custom: []
-        name: data.attributes.status
-        description: ''
+        name: data.attributes.rating
+        description: 'Must be between 1 and 5.'
         required: false
-        example: C
-        type: string
-        enumValues:
-          - A
-          - C
-          - H
-          - X
+        example: 2
+        type: integer
+        enumValues: []
         exampleWasSpecified: false
         nullable: false
         deprecated: false
@@ -1684,9 +2049,9 @@ endpoints:
     cleanBodyParameters:
       data:
         attributes:
-          product: architecto
-          description: 'Eius et animi quos velit et.'
-          status: C
+          title: architecto
+          body: architecto
+          rating: 2
         relationships:
           user:
             data: []

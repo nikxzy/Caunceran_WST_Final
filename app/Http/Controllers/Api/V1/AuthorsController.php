@@ -10,12 +10,12 @@ class AuthorsController extends ApiController
 {
     /**
      * GET /api/v1/authors
-     * Lists only users who own at least one product, 15 per page.
+     * Lists only users who wrote at least one review, 15 per page.
      */
     public function index(AuthorFilter $filters)
     {
         return UserResource::collection(
-            User::has('products')->filter($filters)->paginate()
+            User::has('reviews')->filter($filters)->paginate()
         );
     }
 

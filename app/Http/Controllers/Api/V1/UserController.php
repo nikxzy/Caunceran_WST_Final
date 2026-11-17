@@ -40,12 +40,12 @@ class UserController extends APIController
 
     /**
      * GET /api/v1/users/{user}
-     * Shows one user. ?include=products also loads the user's products.
+     * Shows one user. ?include=reviews also loads the user's reviews.
      */
     public function show(User $user)
     {
-        if ($this->include('products')) {
-            return new UserResource($user->load('products'));
+        if ($this->include('reviews')) {
+            return new UserResource($user->load('reviews'));
         }
 
         return new UserResource($user);

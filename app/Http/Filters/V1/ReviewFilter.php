@@ -3,14 +3,14 @@
 namespace App\Http\Filters\V1;
 
 /**
- * The filters allowed on the products endpoints.
+ * The filters allowed on the reviews endpoints.
  */
-class ProductFilter extends QueryFilter
+class ReviewFilter extends QueryFilter
 {
-    // The columns clients may sort products by
+    // The columns clients may sort reviews by
     protected array $sortable = [
-        'product',
-        'status',
+        'title',
+        'rating',
         'createdAt' => 'created_at',
         'updatedAt' => 'updated_at',
     ];
@@ -45,8 +45,7 @@ class ProductFilter extends QueryFilter
     }
 
     /**
-     * ?include=author loads the author. Only relationship names on the
-     * allowed list are accepted, so clients cannot request anything else.
+     * ?include=author loads the requested relationships.
      */
     public function include($value)
     {
@@ -54,20 +53,20 @@ class ProductFilter extends QueryFilter
     }
 
     /**
-     * ?status=A  or  ?status=A,H  (one or several statuses)
+     * ?rating=5  or  ?rating=4,5  (one or several ratings)
      */
-    public function status($value)
+    public function rating($value)
     {
-        return $this->builder->whereIn('status', explode(',', $value));
+        return $this->builder->whereIn('rating', explode(',', $value));
     }
 
     /**
-     * ?product=*phone*  (the * wildcard becomes SQL's % in a LIKE search)
+     * ?title=*phone*  (the * wildcard becomes SQL's % in a LIKE search)
      */
-    public function product($value)
+    public function title($value)
     {
         $likeStr = str_replace('*', '%', $value);
 
-        return $this->builder->where('product', 'like', $likeStr);
+        return $this->builder->where('title', 'like', $likeStr);
     }
 }

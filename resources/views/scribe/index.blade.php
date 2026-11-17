@@ -86,22 +86,28 @@
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-POSTapi-v1-auth-refresh">
                                 <a href="#endpoints-POSTapi-v1-auth-refresh">POST api/v1/auth/refresh</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-products">
-                                <a href="#endpoints-GETapi-v1-products">GET /api/v1/products
-Returns a paginated list (15 per page). Each product is transformed by ProductResource.</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-reviews">
+                                <a href="#endpoints-GETapi-v1-reviews">GET /api/v1/reviews
+Returns a paginated list (15 per page). Each review is transformed by ReviewResource.</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-v1-products">
-                                <a href="#endpoints-POSTapi-v1-products">POST api/v1/products</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-v1-reviews">
+                                <a href="#endpoints-POSTapi-v1-reviews">POST /api/v1/reviews</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-products--id-">
-                                <a href="#endpoints-GETapi-v1-products--id-">GET /api/v1/products/{product}</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-reviews--id-">
+                                <a href="#endpoints-GETapi-v1-reviews--id-">GET /api/v1/reviews/{review}</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEapi-v1-products--id-">
-                                <a href="#endpoints-DELETEapi-v1-products--id-">DELETE api/v1/products/{id}</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEapi-v1-reviews--id-">
+                                <a href="#endpoints-DELETEapi-v1-reviews--id-">DELETE /api/v1/reviews/{review}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTapi-v1-reviews--review_id-">
+                                <a href="#endpoints-PUTapi-v1-reviews--review_id-">PUT /api/v1/reviews/{review}</a>
+                            </li>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-PATCHapi-v1-reviews--review_id-">
+                                <a href="#endpoints-PATCHapi-v1-reviews--review_id-">PATCH /api/v1/reviews/{review}</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-authors">
                                 <a href="#endpoints-GETapi-v1-authors">GET /api/v1/authors
-Lists only users who own at least one product, 15 per page.</a>
+Lists only users who wrote at least one review, 15 per page.</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-authors--id-">
                                 <a href="#endpoints-GETapi-v1-authors--id-">GET /api/v1/authors/{author}</a>
@@ -116,7 +122,7 @@ Creates a user (needs the user:create ability).</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-users--id-">
                                 <a href="#endpoints-GETapi-v1-users--id-">GET /api/v1/users/{user}
-Shows one user. ?include=products also loads the user's products.</a>
+Shows one user. ?include=reviews also loads the user's reviews.</a>
                             </li>
                                                                                 <li class="tocify-item level-2" data-unique="endpoints-DELETEapi-v1-users--id-">
                                 <a href="#endpoints-DELETEapi-v1-users--id-">DELETE /api/v1/users/{user}
@@ -130,23 +136,23 @@ Replaces the whole user: every field is required (needs user:replace).</a>
                                 <a href="#endpoints-PATCHapi-v1-users--user_id-">PATCH /api/v1/users/{user}
 Updates only the fields that were sent (needs user:update).</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-users--user_id--products">
-                                <a href="#endpoints-GETapi-v1-users--user_id--products">Lists only this user's products. All ProductFilter parameters work here too.</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-GETapi-v1-users--user_id--reviews">
+                                <a href="#endpoints-GETapi-v1-users--user_id--reviews">Lists only this user's reviews. All ReviewFilter parameters work here too.</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-v1-users--user_id--products">
-                                <a href="#endpoints-POSTapi-v1-users--user_id--products">POST /api/v1/users/{user}/products
-Creates a product for the user named in the URL.</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-POSTapi-v1-users--user_id--reviews">
+                                <a href="#endpoints-POSTapi-v1-users--user_id--reviews">POST /api/v1/users/{user}/reviews
+Creates a review for the user named in the URL.</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEapi-v1-users--user_id--products--id-">
-                                <a href="#endpoints-DELETEapi-v1-users--user_id--products--id-">DELETE /api/v1/users/{user}/products/{product}
-Deletes the product. The scoped binding returns 404 if it is not this user's product.</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-DELETEapi-v1-users--user_id--reviews--id-">
+                                <a href="#endpoints-DELETEapi-v1-users--user_id--reviews--id-">DELETE /api/v1/users/{user}/reviews/{review}
+Deletes the review. The scoped binding returns 404 if it is not this user's review.</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTapi-v1-users--user_id--products--product_id-">
-                                <a href="#endpoints-PUTapi-v1-users--user_id--products--product_id-">PUT /api/v1/users/{user}/products/{product}
-Replaces the whole product (managers only).</a>
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-PUTapi-v1-users--user_id--reviews--review_id-">
+                                <a href="#endpoints-PUTapi-v1-users--user_id--reviews--review_id-">PUT /api/v1/users/{user}/reviews/{review}
+Replaces the whole review (managers only).</a>
                             </li>
-                                                                                <li class="tocify-item level-2" data-unique="endpoints-PATCHapi-v1-users--user_id--products--product_id-">
-                                <a href="#endpoints-PATCHapi-v1-users--user_id--products--product_id-">PATCH /api/v1/users/{user}/products/{product}
+                                                                                <li class="tocify-item level-2" data-unique="endpoints-PATCHapi-v1-users--user_id--reviews--review_id-">
+                                <a href="#endpoints-PATCHapi-v1-users--user_id--reviews--review_id-">PATCH /api/v1/users/{user}/reviews/{review}
 Updates only the fields that were sent.</a>
                             </li>
                                                                         </ul>
@@ -921,8 +927,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-GETapi-v1-products">GET /api/v1/products
-Returns a paginated list (15 per page). Each product is transformed by ProductResource.</h2>
+                    <h2 id="endpoints-GETapi-v1-reviews">GET /api/v1/reviews
+Returns a paginated list (15 per page). Each review is transformed by ReviewResource.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -930,13 +936,13 @@ Returns a paginated list (15 per page). Each product is transformed by ProductRe
 
 
 
-<span id="example-requests-GETapi-v1-products">
+<span id="example-requests-GETapi-v1-reviews">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/products" \
+    --get "http://localhost:8000/api/v1/reviews" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -944,7 +950,7 @@ Returns a paginated list (15 per page). Each product is transformed by ProductRe
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products"
+    "http://localhost:8000/api/v1/reviews"
 );
 
 const headers = {
@@ -961,7 +967,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-v1-products">
+<span id="example-responses-GETapi-v1-reviews">
             <blockquote>
             <p>Example response (401):</p>
         </blockquote>
@@ -985,43 +991,43 @@ access-control-allow-origin: *
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-v1-products" hidden>
+<span id="execution-results-GETapi-v1-reviews" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-v1-products"></span>:
+                id="execution-response-status-GETapi-v1-reviews"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-v1-products"
+    <pre class="json"><code id="execution-response-content-GETapi-v1-reviews"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-v1-products" hidden>
+<span id="execution-error-GETapi-v1-reviews" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-v1-products">
+    <pre><code id="execution-error-message-GETapi-v1-reviews">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-v1-products" data-method="GET"
-      data-path="api/v1/products"
+<form id="form-GETapi-v1-reviews" data-method="GET"
+      data-path="api/v1/reviews"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-products', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-reviews', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-v1-products"
-                    onclick="tryItOut('GETapi-v1-products');">Try it out ⚡
+                    id="btn-tryout-GETapi-v1-reviews"
+                    onclick="tryItOut('GETapi-v1-reviews');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-v1-products"
-                    onclick="cancelTryOut('GETapi-v1-products');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-v1-reviews"
+                    onclick="cancelTryOut('GETapi-v1-reviews');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-v1-products"
+                    id="btn-executetryout-GETapi-v1-reviews"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1029,7 +1035,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/v1/products</code></b>
+            <b><code>api/v1/reviews</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1038,7 +1044,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-products"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-reviews"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -1050,7 +1056,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-v1-products"
+                              name="Content-Type"                data-endpoint="GETapi-v1-reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -1062,7 +1068,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-v1-products"
+                              name="Accept"                data-endpoint="GETapi-v1-reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -1070,7 +1076,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                         </form>
 
-                    <h2 id="endpoints-POSTapi-v1-products">POST api/v1/products</h2>
+                    <h2 id="endpoints-POSTapi-v1-reviews">POST /api/v1/reviews</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1078,32 +1084,38 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 
 
-<span id="example-requests-POSTapi-v1-products">
+<span id="example-requests-POSTapi-v1-reviews">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/products" \
+    "http://localhost:8000/api/v1/reviews" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"data\": {
         \"attributes\": {
-            \"product\": \"architecto\",
-            \"description\": \"Eius et animi quos velit et.\",
-            \"status\": \"A\"
+            \"title\": \"architecto\",
+            \"body\": \"architecto\",
+            \"rating\": 2
+        },
+        \"relationships\": {
+            \"user\": {
+                \"data\": {
+                    \"id\": 16
+                }
+            }
         }
-    },
-    \"user\": 16
+    }
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products"
+    "http://localhost:8000/api/v1/reviews"
 );
 
 const headers = {
@@ -1115,12 +1127,18 @@ const headers = {
 let body = {
     "data": {
         "attributes": {
-            "product": "architecto",
-            "description": "Eius et animi quos velit et.",
-            "status": "A"
+            "title": "architecto",
+            "body": "architecto",
+            "rating": 2
+        },
+        "relationships": {
+            "user": {
+                "data": {
+                    "id": 16
+                }
+            }
         }
-    },
-    "user": 16
+    }
 };
 
 fetch(url, {
@@ -1131,45 +1149,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-POSTapi-v1-products">
+<span id="example-responses-POSTapi-v1-reviews">
 </span>
-<span id="execution-results-POSTapi-v1-products" hidden>
+<span id="execution-results-POSTapi-v1-reviews" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-POSTapi-v1-products"></span>:
+                id="execution-response-status-POSTapi-v1-reviews"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-v1-products"
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-reviews"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-POSTapi-v1-products" hidden>
+<span id="execution-error-POSTapi-v1-reviews" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-v1-products">
+    <pre><code id="execution-error-message-POSTapi-v1-reviews">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-POSTapi-v1-products" data-method="POST"
-      data-path="api/v1/products"
+<form id="form-POSTapi-v1-reviews" data-method="POST"
+      data-path="api/v1/reviews"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-products', this);">
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-reviews', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-v1-products"
-                    onclick="tryItOut('POSTapi-v1-products');">Try it out ⚡
+                    id="btn-tryout-POSTapi-v1-reviews"
+                    onclick="tryItOut('POSTapi-v1-reviews');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-v1-products"
-                    onclick="cancelTryOut('POSTapi-v1-products');" hidden>Cancel 🛑
+                    id="btn-canceltryout-POSTapi-v1-reviews"
+                    onclick="cancelTryOut('POSTapi-v1-reviews');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-v1-products"
+                    id="btn-executetryout-POSTapi-v1-reviews"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1177,7 +1195,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-black">POST</small>
-            <b><code>api/v1/products</code></b>
+            <b><code>api/v1/reviews</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1186,7 +1204,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-products"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-reviews"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -1198,7 +1216,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-v1-products"
+                              name="Content-Type"                data-endpoint="POSTapi-v1-reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -1210,7 +1228,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-v1-products"
+                              name="Accept"                data-endpoint="POSTapi-v1-reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -1238,62 +1256,96 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
             </summary>
                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>product</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.product"                data-endpoint="POSTapi-v1-products"
+                              name="data.attributes.title"                data-endpoint="POSTapi-v1-reviews"
                value="architecto"
                data-component="body">
     <br>
 <p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>body</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.description"                data-endpoint="POSTapi-v1-products"
-               value="Eius et animi quos velit et."
+                              name="data.attributes.body"                data-endpoint="POSTapi-v1-reviews"
+               value="architecto"
                data-component="body">
     <br>
-<p>Example: <code>Eius et animi quos velit et.</code></p>
+<p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
+                        <b style="line-height: 2;"><code>rating</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="text" style="display: none"
-                              name="data.attributes.status"                data-endpoint="POSTapi-v1-products"
-               value="A"
+                <input type="number" style="display: none"
+               step="any"               name="data.attributes.rating"                data-endpoint="POSTapi-v1-reviews"
+               value="2"
                data-component="body">
     <br>
-<p>Example: <code>A</code></p>
-Must be one of:
-<ul style="list-style-type: square;"><li><code>A</code></li> <li><code>C</code></li> <li><code>H</code></li> <li><code>X</code></li></ul>
+<p>Must be between 1 and 5. Example: <code>2</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                                                    <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>relationships</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 28px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>user</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 42px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 56px; clear: unset;">
+                        <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="data.relationships.user.data.id"                data-endpoint="POSTapi-v1-reviews"
+               value="16"
+               data-component="body">
+    <br>
+<p>Must match an existing stored value. Example: <code>16</code></p>
                     </div>
                                     </details>
         </div>
                                         </details>
         </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>user</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="user"                data-endpoint="POSTapi-v1-products"
-               value="16"
-               data-component="body">
-    <br>
-<p>Must match an existing stored value. Example: <code>16</code></p>
+                                        </details>
+        </div>
+                                        </details>
         </div>
         </form>
 
-                    <h2 id="endpoints-GETapi-v1-products--id-">GET /api/v1/products/{product}</h2>
+                    <h2 id="endpoints-GETapi-v1-reviews--id-">GET /api/v1/reviews/{review}</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1301,13 +1353,13 @@ Must be one of:
 
 
 
-<span id="example-requests-GETapi-v1-products--id-">
+<span id="example-requests-GETapi-v1-reviews--id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/products/1" \
+    --get "http://localhost:8000/api/v1/reviews/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1315,7 +1367,7 @@ Must be one of:
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products/1"
+    "http://localhost:8000/api/v1/reviews/1"
 );
 
 const headers = {
@@ -1332,7 +1384,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-v1-products--id-">
+<span id="example-responses-GETapi-v1-reviews--id-">
             <blockquote>
             <p>Example response (401):</p>
         </blockquote>
@@ -1356,43 +1408,43 @@ access-control-allow-origin: *
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-v1-products--id-" hidden>
+<span id="execution-results-GETapi-v1-reviews--id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-v1-products--id-"></span>:
+                id="execution-response-status-GETapi-v1-reviews--id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-v1-products--id-"
+    <pre class="json"><code id="execution-response-content-GETapi-v1-reviews--id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-v1-products--id-" hidden>
+<span id="execution-error-GETapi-v1-reviews--id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-v1-products--id-">
+    <pre><code id="execution-error-message-GETapi-v1-reviews--id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-v1-products--id-" data-method="GET"
-      data-path="api/v1/products/{id}"
+<form id="form-GETapi-v1-reviews--id-" data-method="GET"
+      data-path="api/v1/reviews/{id}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-products--id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-reviews--id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-v1-products--id-"
-                    onclick="tryItOut('GETapi-v1-products--id-');">Try it out ⚡
+                    id="btn-tryout-GETapi-v1-reviews--id-"
+                    onclick="tryItOut('GETapi-v1-reviews--id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-v1-products--id-"
-                    onclick="cancelTryOut('GETapi-v1-products--id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-v1-reviews--id-"
+                    onclick="cancelTryOut('GETapi-v1-reviews--id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-v1-products--id-"
+                    id="btn-executetryout-GETapi-v1-reviews--id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1400,7 +1452,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/v1/products/{id}</code></b>
+            <b><code>api/v1/reviews/{id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1409,7 +1461,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-products--id-"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-reviews--id-"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -1421,7 +1473,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-v1-products--id-"
+                              name="Content-Type"                data-endpoint="GETapi-v1-reviews--id-"
                value="application/json"
                data-component="header">
     <br>
@@ -1433,7 +1485,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-v1-products--id-"
+                              name="Accept"                data-endpoint="GETapi-v1-reviews--id-"
                value="application/json"
                data-component="header">
     <br>
@@ -1446,15 +1498,15 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="GETapi-v1-products--id-"
+               step="any"               name="id"                data-endpoint="GETapi-v1-reviews--id-"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the product. Example: <code>1</code></p>
+<p>The ID of the review. Example: <code>1</code></p>
             </div>
                     </form>
 
-                    <h2 id="endpoints-DELETEapi-v1-products--id-">DELETE api/v1/products/{id}</h2>
+                    <h2 id="endpoints-DELETEapi-v1-reviews--id-">DELETE /api/v1/reviews/{review}</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -1462,13 +1514,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 
 
-<span id="example-requests-DELETEapi-v1-products--id-">
+<span id="example-requests-DELETEapi-v1-reviews--id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/products/1" \
+    "http://localhost:8000/api/v1/reviews/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -1476,7 +1528,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/products/1"
+    "http://localhost:8000/api/v1/reviews/1"
 );
 
 const headers = {
@@ -1493,45 +1545,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-DELETEapi-v1-products--id-">
+<span id="example-responses-DELETEapi-v1-reviews--id-">
 </span>
-<span id="execution-results-DELETEapi-v1-products--id-" hidden>
+<span id="execution-results-DELETEapi-v1-reviews--id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-DELETEapi-v1-products--id-"></span>:
+                id="execution-response-status-DELETEapi-v1-reviews--id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-DELETEapi-v1-products--id-"
+    <pre class="json"><code id="execution-response-content-DELETEapi-v1-reviews--id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-DELETEapi-v1-products--id-" hidden>
+<span id="execution-error-DELETEapi-v1-reviews--id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-DELETEapi-v1-products--id-">
+    <pre><code id="execution-error-message-DELETEapi-v1-reviews--id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-DELETEapi-v1-products--id-" data-method="DELETE"
-      data-path="api/v1/products/{id}"
+<form id="form-DELETEapi-v1-reviews--id-" data-method="DELETE"
+      data-path="api/v1/reviews/{id}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-v1-products--id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-v1-reviews--id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-DELETEapi-v1-products--id-"
-                    onclick="tryItOut('DELETEapi-v1-products--id-');">Try it out ⚡
+                    id="btn-tryout-DELETEapi-v1-reviews--id-"
+                    onclick="tryItOut('DELETEapi-v1-reviews--id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-DELETEapi-v1-products--id-"
-                    onclick="cancelTryOut('DELETEapi-v1-products--id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-DELETEapi-v1-reviews--id-"
+                    onclick="cancelTryOut('DELETEapi-v1-reviews--id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-DELETEapi-v1-products--id-"
+                    id="btn-executetryout-DELETEapi-v1-reviews--id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -1539,7 +1591,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-red">DELETE</small>
-            <b><code>api/v1/products/{id}</code></b>
+            <b><code>api/v1/reviews/{id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -1548,7 +1600,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-v1-products--id-"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-v1-reviews--id-"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -1560,7 +1612,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="DELETEapi-v1-products--id-"
+                              name="Content-Type"                data-endpoint="DELETEapi-v1-reviews--id-"
                value="application/json"
                data-component="header">
     <br>
@@ -1572,7 +1624,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="DELETEapi-v1-products--id-"
+                              name="Accept"                data-endpoint="DELETEapi-v1-reviews--id-"
                value="application/json"
                data-component="header">
     <br>
@@ -1585,16 +1637,576 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="DELETEapi-v1-products--id-"
+               step="any"               name="id"                data-endpoint="DELETEapi-v1-reviews--id-"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the product. Example: <code>1</code></p>
+<p>The ID of the review. Example: <code>1</code></p>
             </div>
                     </form>
 
+                    <h2 id="endpoints-PUTapi-v1-reviews--review_id-">PUT /api/v1/reviews/{review}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PUTapi-v1-reviews--review_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PUT \
+    "http://localhost:8000/api/v1/reviews/1" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"data\": {
+        \"attributes\": {
+            \"title\": \"architecto\",
+            \"body\": \"architecto\",
+            \"rating\": 2
+        },
+        \"relationships\": {
+            \"user\": {
+                \"data\": {
+                    \"id\": 16
+                }
+            }
+        }
+    }
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/reviews/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "data": {
+        "attributes": {
+            "title": "architecto",
+            "body": "architecto",
+            "rating": 2
+        },
+        "relationships": {
+            "user": {
+                "data": {
+                    "id": 16
+                }
+            }
+        }
+    }
+};
+
+fetch(url, {
+    method: "PUT",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PUTapi-v1-reviews--review_id-">
+</span>
+<span id="execution-results-PUTapi-v1-reviews--review_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PUTapi-v1-reviews--review_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PUTapi-v1-reviews--review_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PUTapi-v1-reviews--review_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PUTapi-v1-reviews--review_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PUTapi-v1-reviews--review_id-" data-method="PUT"
+      data-path="api/v1/reviews/{review_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-v1-reviews--review_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PUTapi-v1-reviews--review_id-"
+                    onclick="tryItOut('PUTapi-v1-reviews--review_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PUTapi-v1-reviews--review_id-"
+                    onclick="cancelTryOut('PUTapi-v1-reviews--review_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PUTapi-v1-reviews--review_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-darkblue">PUT</small>
+            <b><code>api/v1/reviews/{review_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>review_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="review_id"                data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the review. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+ &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>attributes</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+ &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="data.attributes.title"                data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+                    </div>
+                                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>body</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="data.attributes.body"                data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+                    </div>
+                                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>rating</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="data.attributes.rating"                data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="2"
+               data-component="body">
+    <br>
+<p>Must be between 1 and 5. Example: <code>2</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                                                    <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>relationships</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 28px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>user</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 42px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 56px; clear: unset;">
+                        <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="data.relationships.user.data.id"                data-endpoint="PUTapi-v1-reviews--review_id-"
+               value="16"
+               data-component="body">
+    <br>
+<p>Must match an existing stored value. Example: <code>16</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                        </details>
+        </div>
+                                        </details>
+        </div>
+                                        </details>
+        </div>
+        </form>
+
+                    <h2 id="endpoints-PATCHapi-v1-reviews--review_id-">PATCH /api/v1/reviews/{review}</h2>
+
+<p>
+<small class="badge badge-darkred">requires authentication</small>
+</p>
+
+
+
+<span id="example-requests-PATCHapi-v1-reviews--review_id-">
+<blockquote>Example request:</blockquote>
+
+
+<div class="bash-example">
+    <pre><code class="language-bash">curl --request PATCH \
+    "http://localhost:8000/api/v1/reviews/1" \
+    --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
+    --header "Content-Type: application/json" \
+    --header "Accept: application/json" \
+    --data "{
+    \"data\": {
+        \"attributes\": {
+            \"title\": \"architecto\",
+            \"body\": \"architecto\",
+            \"rating\": 2
+        },
+        \"relationships\": {
+            \"user\": {
+                \"data\": []
+            }
+        }
+    }
+}"
+</code></pre></div>
+
+
+<div class="javascript-example">
+    <pre><code class="language-javascript">const url = new URL(
+    "http://localhost:8000/api/v1/reviews/1"
+);
+
+const headers = {
+    "Authorization": "Bearer {YOUR_AUTH_KEY}",
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+};
+
+let body = {
+    "data": {
+        "attributes": {
+            "title": "architecto",
+            "body": "architecto",
+            "rating": 2
+        },
+        "relationships": {
+            "user": {
+                "data": []
+            }
+        }
+    }
+};
+
+fetch(url, {
+    method: "PATCH",
+    headers,
+    body: JSON.stringify(body),
+}).then(response =&gt; response.json());</code></pre></div>
+
+</span>
+
+<span id="example-responses-PATCHapi-v1-reviews--review_id-">
+</span>
+<span id="execution-results-PATCHapi-v1-reviews--review_id-" hidden>
+    <blockquote>Received response<span
+                id="execution-response-status-PATCHapi-v1-reviews--review_id-"></span>:
+    </blockquote>
+    <pre class="json"><code id="execution-response-content-PATCHapi-v1-reviews--review_id-"
+      data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
+</span>
+<span id="execution-error-PATCHapi-v1-reviews--review_id-" hidden>
+    <blockquote>Request failed with error:</blockquote>
+    <pre><code id="execution-error-message-PATCHapi-v1-reviews--review_id-">
+
+Tip: Check that you&#039;re properly connected to the network.
+If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
+You can check the Dev Tools console for debugging information.</code></pre>
+</span>
+<form id="form-PATCHapi-v1-reviews--review_id-" data-method="PATCH"
+      data-path="api/v1/reviews/{review_id}"
+      data-authed="1"
+      data-hasfiles="0"
+      data-isarraybody="0"
+      autocomplete="off"
+      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-v1-reviews--review_id-', this);">
+    <h3>
+        Request&nbsp;&nbsp;&nbsp;
+                    <button type="button"
+                    style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-tryout-PATCHapi-v1-reviews--review_id-"
+                    onclick="tryItOut('PATCHapi-v1-reviews--review_id-');">Try it out ⚡
+            </button>
+            <button type="button"
+                    style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-canceltryout-PATCHapi-v1-reviews--review_id-"
+                    onclick="cancelTryOut('PATCHapi-v1-reviews--review_id-');" hidden>Cancel 🛑
+            </button>&nbsp;&nbsp;
+            <button type="submit"
+                    style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
+                    id="btn-executetryout-PATCHapi-v1-reviews--review_id-"
+                    data-initial-text="Send Request 💥"
+                    data-loading-text="⏱ Sending..."
+                    hidden>Send Request 💥
+            </button>
+            </h3>
+            <p>
+            <small class="badge badge-purple">PATCH</small>
+            <b><code>api/v1/reviews/{review_id}</code></b>
+        </p>
+                <h4 class="fancy-heading-panel"><b>Headers</b></h4>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Authorization</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value="Bearer {YOUR_AUTH_KEY}"
+               data-component="header">
+    <br>
+<p>Example: <code>Bearer {YOUR_AUTH_KEY}</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Content-Type</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Content-Type"                data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                                <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>Accept</code></b>&nbsp;&nbsp;
+&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="Accept"                data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value="application/json"
+               data-component="header">
+    <br>
+<p>Example: <code>application/json</code></p>
+            </div>
+                        <h4 class="fancy-heading-panel"><b>URL Parameters</b></h4>
+                    <div style="padding-left: 28px; clear: unset;">
+                <b style="line-height: 2;"><code>review_id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="review_id"                data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value="1"
+               data-component="url">
+    <br>
+<p>The ID of the review. Example: <code>1</code></p>
+            </div>
+                            <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
+        <div style=" padding-left: 28px;  clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>attributes</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="data.attributes.title"                data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+                    </div>
+                                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>body</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="data.attributes.body"                data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value="architecto"
+               data-component="body">
+    <br>
+<p>Example: <code>architecto</code></p>
+                    </div>
+                                                                <div style="margin-left: 28px; clear: unset;">
+                        <b style="line-height: 2;"><code>rating</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="data.attributes.rating"                data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value="2"
+               data-component="body">
+    <br>
+<p>Must be between 1 and 5. Example: <code>2</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                                                    <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>relationships</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 28px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>user</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 42px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 56px; clear: unset;">
+                        <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>string</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+                <input type="text" style="display: none"
+                              name="data.relationships.user.data.id"                data-endpoint="PATCHapi-v1-reviews--review_id-"
+               value=""
+               data-component="body">
+    <br>
+
+                    </div>
+                                    </details>
+        </div>
+                                        </details>
+        </div>
+                                        </details>
+        </div>
+                                        </details>
+        </div>
+        </form>
+
                     <h2 id="endpoints-GETapi-v1-authors">GET /api/v1/authors
-Lists only users who own at least one product, 15 per page.</h2>
+Lists only users who wrote at least one review, 15 per page.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -2076,7 +2688,7 @@ Creates a user (needs the user:create ability).</h2>
         \"attributes\": {
             \"name\": \"architecto\",
             \"email\": \"zbailey@example.net\",
-            \"isManager\": true,
+            \"isManager\": false,
             \"password\": \"-0pBNvYgxw\"
         }
     }
@@ -2100,7 +2712,7 @@ let body = {
         "attributes": {
             "name": "architecto",
             "email": "zbailey@example.net",
-            "isManager": true,
+            "isManager": false,
             "password": "-0pBNvYgxw"
         }
     }
@@ -2264,7 +2876,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
                         <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -2285,7 +2897,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </form>
 
                     <h2 id="endpoints-GETapi-v1-users--id-">GET /api/v1/users/{user}
-Shows one user. ?include=products also loads the user&#039;s products.</h2>
+Shows one user. ?include=reviews also loads the user&#039;s reviews.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -2855,7 +3467,7 @@ Updates only the fields that were sent (needs user:update).</h2>
         \"attributes\": {
             \"name\": \"architecto\",
             \"email\": \"zbailey@example.net\",
-            \"isManager\": true,
+            \"isManager\": false,
             \"password\": \"-0pBNvYgxw\"
         }
     }
@@ -2879,7 +3491,7 @@ let body = {
         "attributes": {
             "name": "architecto",
             "email": "zbailey@example.net",
-            "isManager": true,
+            "isManager": false,
             "password": "-0pBNvYgxw"
         }
     }
@@ -3056,7 +3668,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             <code>false</code>
         </label>
     <br>
-<p>Example: <code>true</code></p>
+<p>Example: <code>false</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
                         <b style="line-height: 2;"><code>password</code></b>&nbsp;&nbsp;
@@ -3076,7 +3688,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
         </div>
         </form>
 
-                    <h2 id="endpoints-GETapi-v1-users--user_id--products">Lists only this user&#039;s products. All ProductFilter parameters work here too.</h2>
+                    <h2 id="endpoints-GETapi-v1-users--user_id--reviews">Lists only this user&#039;s reviews. All ReviewFilter parameters work here too.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -3084,13 +3696,13 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 
 
-<span id="example-requests-GETapi-v1-users--user_id--products">
+<span id="example-requests-GETapi-v1-users--user_id--reviews">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request GET \
-    --get "http://localhost:8000/api/v1/users/1/products" \
+    --get "http://localhost:8000/api/v1/users/1/reviews" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3098,7 +3710,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1/products"
+    "http://localhost:8000/api/v1/users/1/reviews"
 );
 
 const headers = {
@@ -3115,7 +3727,7 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-GETapi-v1-users--user_id--products">
+<span id="example-responses-GETapi-v1-users--user_id--reviews">
             <blockquote>
             <p>Example response (401):</p>
         </blockquote>
@@ -3139,43 +3751,43 @@ access-control-allow-origin: *
 }</code>
  </pre>
     </span>
-<span id="execution-results-GETapi-v1-users--user_id--products" hidden>
+<span id="execution-results-GETapi-v1-users--user_id--reviews" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-GETapi-v1-users--user_id--products"></span>:
+                id="execution-response-status-GETapi-v1-users--user_id--reviews"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-GETapi-v1-users--user_id--products"
+    <pre class="json"><code id="execution-response-content-GETapi-v1-users--user_id--reviews"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-GETapi-v1-users--user_id--products" hidden>
+<span id="execution-error-GETapi-v1-users--user_id--reviews" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-GETapi-v1-users--user_id--products">
+    <pre><code id="execution-error-message-GETapi-v1-users--user_id--reviews">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-GETapi-v1-users--user_id--products" data-method="GET"
-      data-path="api/v1/users/{user_id}/products"
+<form id="form-GETapi-v1-users--user_id--reviews" data-method="GET"
+      data-path="api/v1/users/{user_id}/reviews"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-users--user_id--products', this);">
+      onsubmit="event.preventDefault(); executeTryOut('GETapi-v1-users--user_id--reviews', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-GETapi-v1-users--user_id--products"
-                    onclick="tryItOut('GETapi-v1-users--user_id--products');">Try it out ⚡
+                    id="btn-tryout-GETapi-v1-users--user_id--reviews"
+                    onclick="tryItOut('GETapi-v1-users--user_id--reviews');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-GETapi-v1-users--user_id--products"
-                    onclick="cancelTryOut('GETapi-v1-users--user_id--products');" hidden>Cancel 🛑
+                    id="btn-canceltryout-GETapi-v1-users--user_id--reviews"
+                    onclick="cancelTryOut('GETapi-v1-users--user_id--reviews');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-GETapi-v1-users--user_id--products"
+                    id="btn-executetryout-GETapi-v1-users--user_id--reviews"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -3183,7 +3795,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-green">GET</small>
-            <b><code>api/v1/users/{user_id}/products</code></b>
+            <b><code>api/v1/users/{user_id}/reviews</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -3192,7 +3804,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-users--user_id--products"
+                              name="Authorization" class="auth-value"               data-endpoint="GETapi-v1-users--user_id--reviews"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -3204,7 +3816,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="GETapi-v1-users--user_id--products"
+                              name="Content-Type"                data-endpoint="GETapi-v1-users--user_id--reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -3216,7 +3828,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="GETapi-v1-users--user_id--products"
+                              name="Accept"                data-endpoint="GETapi-v1-users--user_id--reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -3229,7 +3841,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="GETapi-v1-users--user_id--products"
+               step="any"               name="user_id"                data-endpoint="GETapi-v1-users--user_id--reviews"
                value="1"
                data-component="url">
     <br>
@@ -3237,8 +3849,8 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </div>
                     </form>
 
-                    <h2 id="endpoints-POSTapi-v1-users--user_id--products">POST /api/v1/users/{user}/products
-Creates a product for the user named in the URL.</h2>
+                    <h2 id="endpoints-POSTapi-v1-users--user_id--reviews">POST /api/v1/users/{user}/reviews
+Creates a review for the user named in the URL.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -3246,32 +3858,38 @@ Creates a product for the user named in the URL.</h2>
 
 
 
-<span id="example-requests-POSTapi-v1-users--user_id--products">
+<span id="example-requests-POSTapi-v1-users--user_id--reviews">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request POST \
-    "http://localhost:8000/api/v1/users/1/products" \
+    "http://localhost:8000/api/v1/users/1/reviews" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"data\": {
         \"attributes\": {
-            \"product\": \"architecto\",
-            \"description\": \"Eius et animi quos velit et.\",
-            \"status\": \"C\"
+            \"title\": \"architecto\",
+            \"body\": \"architecto\",
+            \"rating\": 2
+        },
+        \"relationships\": {
+            \"user\": {
+                \"data\": {
+                    \"id\": 16
+                }
+            }
         }
-    },
-    \"user\": 16
+    }
 }"
 </code></pre></div>
 
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1/products"
+    "http://localhost:8000/api/v1/users/1/reviews"
 );
 
 const headers = {
@@ -3283,12 +3901,18 @@ const headers = {
 let body = {
     "data": {
         "attributes": {
-            "product": "architecto",
-            "description": "Eius et animi quos velit et.",
-            "status": "C"
+            "title": "architecto",
+            "body": "architecto",
+            "rating": 2
+        },
+        "relationships": {
+            "user": {
+                "data": {
+                    "id": 16
+                }
+            }
         }
-    },
-    "user": 16
+    }
 };
 
 fetch(url, {
@@ -3299,45 +3923,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-POSTapi-v1-users--user_id--products">
+<span id="example-responses-POSTapi-v1-users--user_id--reviews">
 </span>
-<span id="execution-results-POSTapi-v1-users--user_id--products" hidden>
+<span id="execution-results-POSTapi-v1-users--user_id--reviews" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-POSTapi-v1-users--user_id--products"></span>:
+                id="execution-response-status-POSTapi-v1-users--user_id--reviews"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-POSTapi-v1-users--user_id--products"
+    <pre class="json"><code id="execution-response-content-POSTapi-v1-users--user_id--reviews"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-POSTapi-v1-users--user_id--products" hidden>
+<span id="execution-error-POSTapi-v1-users--user_id--reviews" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-POSTapi-v1-users--user_id--products">
+    <pre><code id="execution-error-message-POSTapi-v1-users--user_id--reviews">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-POSTapi-v1-users--user_id--products" data-method="POST"
-      data-path="api/v1/users/{user_id}/products"
+<form id="form-POSTapi-v1-users--user_id--reviews" data-method="POST"
+      data-path="api/v1/users/{user_id}/reviews"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-users--user_id--products', this);">
+      onsubmit="event.preventDefault(); executeTryOut('POSTapi-v1-users--user_id--reviews', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-POSTapi-v1-users--user_id--products"
-                    onclick="tryItOut('POSTapi-v1-users--user_id--products');">Try it out ⚡
+                    id="btn-tryout-POSTapi-v1-users--user_id--reviews"
+                    onclick="tryItOut('POSTapi-v1-users--user_id--reviews');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-POSTapi-v1-users--user_id--products"
-                    onclick="cancelTryOut('POSTapi-v1-users--user_id--products');" hidden>Cancel 🛑
+                    id="btn-canceltryout-POSTapi-v1-users--user_id--reviews"
+                    onclick="cancelTryOut('POSTapi-v1-users--user_id--reviews');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-POSTapi-v1-users--user_id--products"
+                    id="btn-executetryout-POSTapi-v1-users--user_id--reviews"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -3345,7 +3969,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-black">POST</small>
-            <b><code>api/v1/users/{user_id}/products</code></b>
+            <b><code>api/v1/users/{user_id}/reviews</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -3354,7 +3978,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-users--user_id--products"
+                              name="Authorization" class="auth-value"               data-endpoint="POSTapi-v1-users--user_id--reviews"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -3366,7 +3990,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="POSTapi-v1-users--user_id--products"
+                              name="Content-Type"                data-endpoint="POSTapi-v1-users--user_id--reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -3378,7 +4002,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="POSTapi-v1-users--user_id--products"
+                              name="Accept"                data-endpoint="POSTapi-v1-users--user_id--reviews"
                value="application/json"
                data-component="header">
     <br>
@@ -3391,7 +4015,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="POSTapi-v1-users--user_id--products"
+               step="any"               name="user_id"                data-endpoint="POSTapi-v1-users--user_id--reviews"
                value="1"
                data-component="url">
     <br>
@@ -3419,63 +4043,97 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
             </summary>
                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>product</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.product"                data-endpoint="POSTapi-v1-users--user_id--products"
+                              name="data.attributes.title"                data-endpoint="POSTapi-v1-users--user_id--reviews"
                value="architecto"
                data-component="body">
     <br>
 <p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>body</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.description"                data-endpoint="POSTapi-v1-users--user_id--products"
-               value="Eius et animi quos velit et."
+                              name="data.attributes.body"                data-endpoint="POSTapi-v1-users--user_id--reviews"
+               value="architecto"
                data-component="body">
     <br>
-<p>Example: <code>Eius et animi quos velit et.</code></p>
+<p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
+                        <b style="line-height: 2;"><code>rating</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="text" style="display: none"
-                              name="data.attributes.status"                data-endpoint="POSTapi-v1-users--user_id--products"
-               value="C"
+                <input type="number" style="display: none"
+               step="any"               name="data.attributes.rating"                data-endpoint="POSTapi-v1-users--user_id--reviews"
+               value="2"
                data-component="body">
     <br>
-<p>Example: <code>C</code></p>
-Must be one of:
-<ul style="list-style-type: square;"><li><code>A</code></li> <li><code>C</code></li> <li><code>H</code></li> <li><code>X</code></li></ul>
+<p>Must be between 1 and 5. Example: <code>2</code></p>
+                    </div>
+                                    </details>
+        </div>
+                                                                    <div style=" margin-left: 14px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>relationships</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 28px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>user</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style=" margin-left: 42px; clear: unset;">
+        <details>
+            <summary style="padding-bottom: 10px;">
+                <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
+<small>object</small>&nbsp;
+<i>optional</i> &nbsp;
+ &nbsp;
+<br>
+
+            </summary>
+                                                <div style="margin-left: 56px; clear: unset;">
+                        <b style="line-height: 2;"><code>id</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
+ &nbsp;
+ &nbsp;
+                <input type="number" style="display: none"
+               step="any"               name="data.relationships.user.data.id"                data-endpoint="POSTapi-v1-users--user_id--reviews"
+               value="16"
+               data-component="body">
+    <br>
+<p>Must match an existing stored value. Example: <code>16</code></p>
                     </div>
                                     </details>
         </div>
                                         </details>
         </div>
-                <div style=" padding-left: 28px;  clear: unset;">
-            <b style="line-height: 2;"><code>user</code></b>&nbsp;&nbsp;
-<small>integer</small>&nbsp;
- &nbsp;
- &nbsp;
-                <input type="number" style="display: none"
-               step="any"               name="user"                data-endpoint="POSTapi-v1-users--user_id--products"
-               value="16"
-               data-component="body">
-    <br>
-<p>Must match an existing stored value. Example: <code>16</code></p>
+                                        </details>
+        </div>
+                                        </details>
         </div>
         </form>
 
-                    <h2 id="endpoints-DELETEapi-v1-users--user_id--products--id-">DELETE /api/v1/users/{user}/products/{product}
-Deletes the product. The scoped binding returns 404 if it is not this user&#039;s product.</h2>
+                    <h2 id="endpoints-DELETEapi-v1-users--user_id--reviews--id-">DELETE /api/v1/users/{user}/reviews/{review}
+Deletes the review. The scoped binding returns 404 if it is not this user&#039;s review.</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -3483,13 +4141,13 @@ Deletes the product. The scoped binding returns 404 if it is not this user&#039;
 
 
 
-<span id="example-requests-DELETEapi-v1-users--user_id--products--id-">
+<span id="example-requests-DELETEapi-v1-users--user_id--reviews--id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request DELETE \
-    "http://localhost:8000/api/v1/users/1/products/1" \
+    "http://localhost:8000/api/v1/users/1/reviews/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json"</code></pre></div>
@@ -3497,7 +4155,7 @@ Deletes the product. The scoped binding returns 404 if it is not this user&#039;
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1/products/1"
+    "http://localhost:8000/api/v1/users/1/reviews/1"
 );
 
 const headers = {
@@ -3514,45 +4172,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-DELETEapi-v1-users--user_id--products--id-">
+<span id="example-responses-DELETEapi-v1-users--user_id--reviews--id-">
 </span>
-<span id="execution-results-DELETEapi-v1-users--user_id--products--id-" hidden>
+<span id="execution-results-DELETEapi-v1-users--user_id--reviews--id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-DELETEapi-v1-users--user_id--products--id-"></span>:
+                id="execution-response-status-DELETEapi-v1-users--user_id--reviews--id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-DELETEapi-v1-users--user_id--products--id-"
+    <pre class="json"><code id="execution-response-content-DELETEapi-v1-users--user_id--reviews--id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-DELETEapi-v1-users--user_id--products--id-" hidden>
+<span id="execution-error-DELETEapi-v1-users--user_id--reviews--id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-DELETEapi-v1-users--user_id--products--id-">
+    <pre><code id="execution-error-message-DELETEapi-v1-users--user_id--reviews--id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-DELETEapi-v1-users--user_id--products--id-" data-method="DELETE"
-      data-path="api/v1/users/{user_id}/products/{id}"
+<form id="form-DELETEapi-v1-users--user_id--reviews--id-" data-method="DELETE"
+      data-path="api/v1/users/{user_id}/reviews/{id}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-v1-users--user_id--products--id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('DELETEapi-v1-users--user_id--reviews--id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-DELETEapi-v1-users--user_id--products--id-"
-                    onclick="tryItOut('DELETEapi-v1-users--user_id--products--id-');">Try it out ⚡
+                    id="btn-tryout-DELETEapi-v1-users--user_id--reviews--id-"
+                    onclick="tryItOut('DELETEapi-v1-users--user_id--reviews--id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-DELETEapi-v1-users--user_id--products--id-"
-                    onclick="cancelTryOut('DELETEapi-v1-users--user_id--products--id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-DELETEapi-v1-users--user_id--reviews--id-"
+                    onclick="cancelTryOut('DELETEapi-v1-users--user_id--reviews--id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-DELETEapi-v1-users--user_id--products--id-"
+                    id="btn-executetryout-DELETEapi-v1-users--user_id--reviews--id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -3560,7 +4218,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-red">DELETE</small>
-            <b><code>api/v1/users/{user_id}/products/{id}</code></b>
+            <b><code>api/v1/users/{user_id}/reviews/{id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -3569,7 +4227,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-v1-users--user_id--products--id-"
+                              name="Authorization" class="auth-value"               data-endpoint="DELETEapi-v1-users--user_id--reviews--id-"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -3581,7 +4239,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="DELETEapi-v1-users--user_id--products--id-"
+                              name="Content-Type"                data-endpoint="DELETEapi-v1-users--user_id--reviews--id-"
                value="application/json"
                data-component="header">
     <br>
@@ -3593,7 +4251,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="DELETEapi-v1-users--user_id--products--id-"
+                              name="Accept"                data-endpoint="DELETEapi-v1-users--user_id--reviews--id-"
                value="application/json"
                data-component="header">
     <br>
@@ -3606,7 +4264,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="DELETEapi-v1-users--user_id--products--id-"
+               step="any"               name="user_id"                data-endpoint="DELETEapi-v1-users--user_id--reviews--id-"
                value="1"
                data-component="url">
     <br>
@@ -3618,16 +4276,16 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="id"                data-endpoint="DELETEapi-v1-users--user_id--products--id-"
+               step="any"               name="id"                data-endpoint="DELETEapi-v1-users--user_id--reviews--id-"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the product. Example: <code>1</code></p>
+<p>The ID of the review. Example: <code>1</code></p>
             </div>
                     </form>
 
-                    <h2 id="endpoints-PUTapi-v1-users--user_id--products--product_id-">PUT /api/v1/users/{user}/products/{product}
-Replaces the whole product (managers only).</h2>
+                    <h2 id="endpoints-PUTapi-v1-users--user_id--reviews--review_id-">PUT /api/v1/users/{user}/reviews/{review}
+Replaces the whole review (managers only).</h2>
 
 <p>
 <small class="badge badge-darkred">requires authentication</small>
@@ -3635,22 +4293,22 @@ Replaces the whole product (managers only).</h2>
 
 
 
-<span id="example-requests-PUTapi-v1-users--user_id--products--product_id-">
+<span id="example-requests-PUTapi-v1-users--user_id--reviews--review_id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PUT \
-    "http://localhost:8000/api/v1/users/1/products/1" \
+    "http://localhost:8000/api/v1/users/1/reviews/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"data\": {
         \"attributes\": {
-            \"product\": \"architecto\",
-            \"description\": \"Eius et animi quos velit et.\",
-            \"status\": \"H\"
+            \"title\": \"architecto\",
+            \"body\": \"architecto\",
+            \"rating\": 2
         },
         \"relationships\": {
             \"user\": {
@@ -3666,7 +4324,7 @@ Replaces the whole product (managers only).</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1/products/1"
+    "http://localhost:8000/api/v1/users/1/reviews/1"
 );
 
 const headers = {
@@ -3678,9 +4336,9 @@ const headers = {
 let body = {
     "data": {
         "attributes": {
-            "product": "architecto",
-            "description": "Eius et animi quos velit et.",
-            "status": "H"
+            "title": "architecto",
+            "body": "architecto",
+            "rating": 2
         },
         "relationships": {
             "user": {
@@ -3700,45 +4358,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-PUTapi-v1-users--user_id--products--product_id-">
+<span id="example-responses-PUTapi-v1-users--user_id--reviews--review_id-">
 </span>
-<span id="execution-results-PUTapi-v1-users--user_id--products--product_id-" hidden>
+<span id="execution-results-PUTapi-v1-users--user_id--reviews--review_id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-PUTapi-v1-users--user_id--products--product_id-"></span>:
+                id="execution-response-status-PUTapi-v1-users--user_id--reviews--review_id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-PUTapi-v1-users--user_id--products--product_id-"
+    <pre class="json"><code id="execution-response-content-PUTapi-v1-users--user_id--reviews--review_id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-PUTapi-v1-users--user_id--products--product_id-" hidden>
+<span id="execution-error-PUTapi-v1-users--user_id--reviews--review_id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-PUTapi-v1-users--user_id--products--product_id-">
+    <pre><code id="execution-error-message-PUTapi-v1-users--user_id--reviews--review_id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-PUTapi-v1-users--user_id--products--product_id-" data-method="PUT"
-      data-path="api/v1/users/{user_id}/products/{product_id}"
+<form id="form-PUTapi-v1-users--user_id--reviews--review_id-" data-method="PUT"
+      data-path="api/v1/users/{user_id}/reviews/{review_id}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('PUTapi-v1-users--user_id--products--product_id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('PUTapi-v1-users--user_id--reviews--review_id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-PUTapi-v1-users--user_id--products--product_id-"
-                    onclick="tryItOut('PUTapi-v1-users--user_id--products--product_id-');">Try it out ⚡
+                    id="btn-tryout-PUTapi-v1-users--user_id--reviews--review_id-"
+                    onclick="tryItOut('PUTapi-v1-users--user_id--reviews--review_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-PUTapi-v1-users--user_id--products--product_id-"
-                    onclick="cancelTryOut('PUTapi-v1-users--user_id--products--product_id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-PUTapi-v1-users--user_id--reviews--review_id-"
+                    onclick="cancelTryOut('PUTapi-v1-users--user_id--reviews--review_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-PUTapi-v1-users--user_id--products--product_id-"
+                    id="btn-executetryout-PUTapi-v1-users--user_id--reviews--review_id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -3746,7 +4404,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-darkblue">PUT</small>
-            <b><code>api/v1/users/{user_id}/products/{product_id}</code></b>
+            <b><code>api/v1/users/{user_id}/reviews/{review_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -3755,7 +4413,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
+                              name="Authorization" class="auth-value"               data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -3767,7 +4425,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
+                              name="Content-Type"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -3779,7 +4437,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
+                              name="Accept"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -3792,23 +4450,23 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
+               step="any"               name="user_id"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
                value="1"
                data-component="url">
     <br>
 <p>The ID of the user. Example: <code>1</code></p>
             </div>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>product_id</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>review_id</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="product_id"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
+               step="any"               name="review_id"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the product. Example: <code>1</code></p>
+<p>The ID of the review. Example: <code>1</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -3832,42 +4490,40 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
             </summary>
                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>product</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.product"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
+                              name="data.attributes.title"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
                value="architecto"
                data-component="body">
     <br>
 <p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>body</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.description"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
-               value="Eius et animi quos velit et."
+                              name="data.attributes.body"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
+               value="architecto"
                data-component="body">
     <br>
-<p>Example: <code>Eius et animi quos velit et.</code></p>
+<p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
+                        <b style="line-height: 2;"><code>rating</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
-                <input type="text" style="display: none"
-                              name="data.attributes.status"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
-               value="H"
+                <input type="number" style="display: none"
+               step="any"               name="data.attributes.rating"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
+               value="2"
                data-component="body">
     <br>
-<p>Example: <code>H</code></p>
-Must be one of:
-<ul style="list-style-type: square;"><li><code>A</code></li> <li><code>C</code></li> <li><code>H</code></li> <li><code>X</code></li></ul>
+<p>Must be between 1 and 5. Example: <code>2</code></p>
                     </div>
                                     </details>
         </div>
@@ -3876,7 +4532,7 @@ Must be one of:
             <summary style="padding-bottom: 10px;">
                 <b style="line-height: 2;"><code>relationships</code></b>&nbsp;&nbsp;
 <small>object</small>&nbsp;
- &nbsp;
+<i>optional</i> &nbsp;
  &nbsp;
 <br>
 
@@ -3886,7 +4542,7 @@ Must be one of:
             <summary style="padding-bottom: 10px;">
                 <b style="line-height: 2;"><code>user</code></b>&nbsp;&nbsp;
 <small>object</small>&nbsp;
- &nbsp;
+<i>optional</i> &nbsp;
  &nbsp;
 <br>
 
@@ -3896,7 +4552,7 @@ Must be one of:
             <summary style="padding-bottom: 10px;">
                 <b style="line-height: 2;"><code>data</code></b>&nbsp;&nbsp;
 <small>object</small>&nbsp;
- &nbsp;
+<i>optional</i> &nbsp;
  &nbsp;
 <br>
 
@@ -3907,7 +4563,7 @@ Must be one of:
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="data.relationships.user.data.id"                data-endpoint="PUTapi-v1-users--user_id--products--product_id-"
+               step="any"               name="data.relationships.user.data.id"                data-endpoint="PUTapi-v1-users--user_id--reviews--review_id-"
                value="16"
                data-component="body">
     <br>
@@ -3923,7 +4579,7 @@ Must be one of:
         </div>
         </form>
 
-                    <h2 id="endpoints-PATCHapi-v1-users--user_id--products--product_id-">PATCH /api/v1/users/{user}/products/{product}
+                    <h2 id="endpoints-PATCHapi-v1-users--user_id--reviews--review_id-">PATCH /api/v1/users/{user}/reviews/{review}
 Updates only the fields that were sent.</h2>
 
 <p>
@@ -3932,22 +4588,22 @@ Updates only the fields that were sent.</h2>
 
 
 
-<span id="example-requests-PATCHapi-v1-users--user_id--products--product_id-">
+<span id="example-requests-PATCHapi-v1-users--user_id--reviews--review_id-">
 <blockquote>Example request:</blockquote>
 
 
 <div class="bash-example">
     <pre><code class="language-bash">curl --request PATCH \
-    "http://localhost:8000/api/v1/users/1/products/1" \
+    "http://localhost:8000/api/v1/users/1/reviews/1" \
     --header "Authorization: Bearer {YOUR_AUTH_KEY}" \
     --header "Content-Type: application/json" \
     --header "Accept: application/json" \
     --data "{
     \"data\": {
         \"attributes\": {
-            \"product\": \"architecto\",
-            \"description\": \"Eius et animi quos velit et.\",
-            \"status\": \"C\"
+            \"title\": \"architecto\",
+            \"body\": \"architecto\",
+            \"rating\": 2
         },
         \"relationships\": {
             \"user\": {
@@ -3961,7 +4617,7 @@ Updates only the fields that were sent.</h2>
 
 <div class="javascript-example">
     <pre><code class="language-javascript">const url = new URL(
-    "http://localhost:8000/api/v1/users/1/products/1"
+    "http://localhost:8000/api/v1/users/1/reviews/1"
 );
 
 const headers = {
@@ -3973,9 +4629,9 @@ const headers = {
 let body = {
     "data": {
         "attributes": {
-            "product": "architecto",
-            "description": "Eius et animi quos velit et.",
-            "status": "C"
+            "title": "architecto",
+            "body": "architecto",
+            "rating": 2
         },
         "relationships": {
             "user": {
@@ -3993,45 +4649,45 @@ fetch(url, {
 
 </span>
 
-<span id="example-responses-PATCHapi-v1-users--user_id--products--product_id-">
+<span id="example-responses-PATCHapi-v1-users--user_id--reviews--review_id-">
 </span>
-<span id="execution-results-PATCHapi-v1-users--user_id--products--product_id-" hidden>
+<span id="execution-results-PATCHapi-v1-users--user_id--reviews--review_id-" hidden>
     <blockquote>Received response<span
-                id="execution-response-status-PATCHapi-v1-users--user_id--products--product_id-"></span>:
+                id="execution-response-status-PATCHapi-v1-users--user_id--reviews--review_id-"></span>:
     </blockquote>
-    <pre class="json"><code id="execution-response-content-PATCHapi-v1-users--user_id--products--product_id-"
+    <pre class="json"><code id="execution-response-content-PATCHapi-v1-users--user_id--reviews--review_id-"
       data-empty-response-text="<Empty response>" style="max-height: 400px;"></code></pre>
 </span>
-<span id="execution-error-PATCHapi-v1-users--user_id--products--product_id-" hidden>
+<span id="execution-error-PATCHapi-v1-users--user_id--reviews--review_id-" hidden>
     <blockquote>Request failed with error:</blockquote>
-    <pre><code id="execution-error-message-PATCHapi-v1-users--user_id--products--product_id-">
+    <pre><code id="execution-error-message-PATCHapi-v1-users--user_id--reviews--review_id-">
 
 Tip: Check that you&#039;re properly connected to the network.
 If you&#039;re a maintainer of ths API, verify that your API is running and you&#039;ve enabled CORS.
 You can check the Dev Tools console for debugging information.</code></pre>
 </span>
-<form id="form-PATCHapi-v1-users--user_id--products--product_id-" data-method="PATCH"
-      data-path="api/v1/users/{user_id}/products/{product_id}"
+<form id="form-PATCHapi-v1-users--user_id--reviews--review_id-" data-method="PATCH"
+      data-path="api/v1/users/{user_id}/reviews/{review_id}"
       data-authed="1"
       data-hasfiles="0"
       data-isarraybody="0"
       autocomplete="off"
-      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-v1-users--user_id--products--product_id-', this);">
+      onsubmit="event.preventDefault(); executeTryOut('PATCHapi-v1-users--user_id--reviews--review_id-', this);">
     <h3>
         Request&nbsp;&nbsp;&nbsp;
                     <button type="button"
                     style="background-color: #8fbcd4; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-tryout-PATCHapi-v1-users--user_id--products--product_id-"
-                    onclick="tryItOut('PATCHapi-v1-users--user_id--products--product_id-');">Try it out ⚡
+                    id="btn-tryout-PATCHapi-v1-users--user_id--reviews--review_id-"
+                    onclick="tryItOut('PATCHapi-v1-users--user_id--reviews--review_id-');">Try it out ⚡
             </button>
             <button type="button"
                     style="background-color: #c97a7e; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-canceltryout-PATCHapi-v1-users--user_id--products--product_id-"
-                    onclick="cancelTryOut('PATCHapi-v1-users--user_id--products--product_id-');" hidden>Cancel 🛑
+                    id="btn-canceltryout-PATCHapi-v1-users--user_id--reviews--review_id-"
+                    onclick="cancelTryOut('PATCHapi-v1-users--user_id--reviews--review_id-');" hidden>Cancel 🛑
             </button>&nbsp;&nbsp;
             <button type="submit"
                     style="background-color: #6ac174; padding: 5px 10px; border-radius: 5px; border-width: thin;"
-                    id="btn-executetryout-PATCHapi-v1-users--user_id--products--product_id-"
+                    id="btn-executetryout-PATCHapi-v1-users--user_id--reviews--review_id-"
                     data-initial-text="Send Request 💥"
                     data-loading-text="⏱ Sending..."
                     hidden>Send Request 💥
@@ -4039,7 +4695,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
             </h3>
             <p>
             <small class="badge badge-purple">PATCH</small>
-            <b><code>api/v1/users/{user_id}/products/{product_id}</code></b>
+            <b><code>api/v1/users/{user_id}/reviews/{review_id}</code></b>
         </p>
                 <h4 class="fancy-heading-panel"><b>Headers</b></h4>
                                 <div style="padding-left: 28px; clear: unset;">
@@ -4048,7 +4704,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
+                              name="Authorization" class="auth-value"               data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
                value="Bearer {YOUR_AUTH_KEY}"
                data-component="header">
     <br>
@@ -4060,7 +4716,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Content-Type"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
+                              name="Content-Type"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -4072,7 +4728,7 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="Accept"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
+                              name="Accept"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
                value="application/json"
                data-component="header">
     <br>
@@ -4085,23 +4741,23 @@ You can check the Dev Tools console for debugging information.</code></pre>
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="user_id"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
+               step="any"               name="user_id"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
                value="1"
                data-component="url">
     <br>
 <p>The ID of the user. Example: <code>1</code></p>
             </div>
                     <div style="padding-left: 28px; clear: unset;">
-                <b style="line-height: 2;"><code>product_id</code></b>&nbsp;&nbsp;
+                <b style="line-height: 2;"><code>review_id</code></b>&nbsp;&nbsp;
 <small>integer</small>&nbsp;
  &nbsp;
  &nbsp;
                 <input type="number" style="display: none"
-               step="any"               name="product_id"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
+               step="any"               name="review_id"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
                value="1"
                data-component="url">
     <br>
-<p>The ID of the product. Example: <code>1</code></p>
+<p>The ID of the review. Example: <code>1</code></p>
             </div>
                             <h4 class="fancy-heading-panel"><b>Body Parameters</b></h4>
         <div style=" padding-left: 28px;  clear: unset;">
@@ -4125,42 +4781,40 @@ You can check the Dev Tools console for debugging information.</code></pre>
 
             </summary>
                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>product</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>title</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.product"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
+                              name="data.attributes.title"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
                value="architecto"
                data-component="body">
     <br>
 <p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>description</code></b>&nbsp;&nbsp;
+                        <b style="line-height: 2;"><code>body</code></b>&nbsp;&nbsp;
 <small>string</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.attributes.description"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
-               value="Eius et animi quos velit et."
+                              name="data.attributes.body"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
+               value="architecto"
                data-component="body">
     <br>
-<p>Example: <code>Eius et animi quos velit et.</code></p>
+<p>Example: <code>architecto</code></p>
                     </div>
                                                                 <div style="margin-left: 28px; clear: unset;">
-                        <b style="line-height: 2;"><code>status</code></b>&nbsp;&nbsp;
-<small>string</small>&nbsp;
+                        <b style="line-height: 2;"><code>rating</code></b>&nbsp;&nbsp;
+<small>integer</small>&nbsp;
 <i>optional</i> &nbsp;
  &nbsp;
-                <input type="text" style="display: none"
-                              name="data.attributes.status"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
-               value="C"
+                <input type="number" style="display: none"
+               step="any"               name="data.attributes.rating"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
+               value="2"
                data-component="body">
     <br>
-<p>Example: <code>C</code></p>
-Must be one of:
-<ul style="list-style-type: square;"><li><code>A</code></li> <li><code>C</code></li> <li><code>H</code></li> <li><code>X</code></li></ul>
+<p>Must be between 1 and 5. Example: <code>2</code></p>
                     </div>
                                     </details>
         </div>
@@ -4200,7 +4854,7 @@ Must be one of:
 <i>optional</i> &nbsp;
  &nbsp;
                 <input type="text" style="display: none"
-                              name="data.relationships.user.data.id"                data-endpoint="PATCHapi-v1-users--user_id--products--product_id-"
+                              name="data.relationships.user.data.id"                data-endpoint="PATCHapi-v1-users--user_id--reviews--review_id-"
                value=""
                data-component="body">
     <br>

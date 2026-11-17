@@ -17,7 +17,7 @@ class ApiController extends Controller
 
     /**
      * Returns true when the client asked for a relationship with ?include=...
-     * Example: /products?include=author -> include('author') is true.
+     * Example: /reviews?include=author -> include('author') is true.
      */
     public function include(string $relationship): bool
     {
@@ -28,7 +28,7 @@ class ApiController extends Controller
             return false;
         }
 
-        // ?include=author,products -> ['author', 'products']
+        // ?include=author,reviews -> ['author', 'reviews']
         $includeValues = explode(',', strtolower($param));
 
         return in_array(strtolower($relationship), $includeValues);
@@ -38,7 +38,7 @@ class ApiController extends Controller
      * Asks the policy whether the logged-in user may do $ability on $target.
      * Returns true or false instead of throwing an exception.
      *
-     * Example: isAble('update', $product) calls ProductPolicy::update()
+     * Example: isAble('update', $review) calls ReviewPolicy::update()
      */
     public function isAble(string $ability, mixed $target): bool
     {

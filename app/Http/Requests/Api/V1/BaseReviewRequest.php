@@ -5,23 +5,23 @@ namespace App\Http\Requests\Api\V1;
 use Illuminate\Foundation\Http\FormRequest;
 
 /**
- * Shared by every product request (store, replace, update).
+ * Shared by every review request (store, replace, update).
  */
-class BaseProductRequest extends FormRequest
+class BaseReviewRequest extends FormRequest
 {
     /**
      * Converts the nested JSON:API payload into database columns.
      * Only keys that were actually sent are returned, which is what makes PATCH work.
      *
-     * Example: data.attributes.product -> product
+     * Example: data.attributes.title -> title
      */
     public function mappedAttributes(array $otherAttributes = []): array
     {
-        // JSON path in the request => column in the products table
+        // JSON path in the request => column in the reviews table
         $attributeMap = array_merge([
-            'data.attributes.product' => 'product',
-            'data.attributes.description' => 'description',
-            'data.attributes.status' => 'status',
+            'data.attributes.title' => 'title',
+            'data.attributes.body' => 'body',
+            'data.attributes.rating' => 'rating',
             'data.relationships.user.data.id' => 'user_id',
         ], $otherAttributes);
 
@@ -43,7 +43,7 @@ class BaseProductRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'data.attributes.status.in' => 'The data.attributes.status value is invalid. Please use A, C, H, or X',
+            'data.attributes.rating.between' => 'The data.attributes.rating value must be between 1 and 5.',
         ];
     }
 }

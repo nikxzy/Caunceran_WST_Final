@@ -47,7 +47,7 @@ abstract class QueryFilter
     /**
      * ?sort=name             ascending
      * ?sort=-createdAt       descending (leading minus)
-     * ?sort=status,product   several columns, in order
+     * ?sort=rating,title   several columns, in order
      */
     protected function sort($value): void
     {
