@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Filters\V1\ProductFilter;
 use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
+use App\Http\Requests\Api\V1\StoreProductRequest;
 
 class ProductController extends ApiController
 {
@@ -31,4 +32,11 @@ class ProductController extends ApiController
 
         return new ProductResource($product);
     }
+    public function store(StoreProductRequest $request)
+{
+    // mappedAttributes() converts the nested JSON into database columns
+    return new ProductResource(
+        Product::create($request->mappedAttributes())
+    );
+}
 }
