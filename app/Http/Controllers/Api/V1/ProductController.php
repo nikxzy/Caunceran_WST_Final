@@ -54,10 +54,14 @@ public function destroy(Product $product)
     return new ProductResource($product);
 }
 public function update(UpdateProductRequest $request, Product $product)
-{
-    // mappedAttributes() returns only the keys present in the request
-    $product->update($request->mappedAttributes());
+    {
+        // Ask ProductPolicy::update() (owner, or a user holding the broader ability)
+        if ($this->isAble('update', $product)) {
+            $product->update($request->mappedAttributes());
 
-    return new ProductResource($product);
-}
+            return new ProductResource($product);
+        }
+
+        return $this->notAuthorized('You are not authorized to update that resource.');
+    }
 }
