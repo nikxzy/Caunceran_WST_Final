@@ -5,6 +5,9 @@ namespace App\Http\Resources\V1;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
+/**
+ * Transforms a Product model into the JSON structure our API returns.
+ */
 class ProductResource extends JsonResource
 {
     public function toArray(Request $request): array
@@ -15,7 +18,6 @@ class ProductResource extends JsonResource
 
             'attributes' => [
                 'product' => $this->product,
-                // Shown on the detail page only; hidden on the list endpoints
                 'description' => $this->when(
                     ! $request->routeIs(['products.index', 'users.products.index']),
                     $this->description
@@ -31,12 +33,14 @@ class ProductResource extends JsonResource
                         'type' => 'user',
                         'id'   => $this->user_id,
                     ],
-                    // Link to the author's own endpoint
                     'links' => [
                         'self' => route('authors.show', ['author' => $this->user_id]),
                     ],
                 ],
             ],
+
+            // The author object, present only when requested with ?include=author
+            'includes' => new UserResource($this->whenLoaded('author')),
 
             'links' => [
                 'self' => route('products.show', ['product' => $this->id]),
