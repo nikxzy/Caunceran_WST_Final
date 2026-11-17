@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use PHPOpenSourceSaver\JWTAuth\Contracts\JWTSubject;
+use App\Http\Filters\V1\QueryFilter;
+use Illuminate\Database\Eloquent\Builder;
 
 class User extends Authenticatable implements JWTSubject
 {
@@ -48,4 +50,8 @@ class User extends Authenticatable implements JWTSubject
     {
         return [];
     }
+    public function scopeFilter(Builder $builder, QueryFilter $filters): Builder
+{
+    return $filters->apply($builder);
+}
 }
